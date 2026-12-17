@@ -19,7 +19,10 @@
 
 | 文件 | 说明 |
 |---|---|
-| `projv_demo.mp4` | 成片 |
+| `projv_demo.mp4` | 成片（中文） |
+| `projv_demo_en.mp4` | 成片（English） |
+| `demo_preview_zh.gif` / `demo_preview_en.gif` | README 里自动播放的动图预览（`make_gifs.py` 从两个 mp4 转的，880 宽 10 fps 调色板 GIF） |
+| `make_gifs.py` | 生成上面两个 GIF（需要 imageio-ffmpeg） |
 | `music.wav` / `music.py` | 配乐（生成脚本 + 32 s 44.1 kHz 立体声 WAV） |
 | `web/index.html` `web/style.css` `web/app.js` | 动画页；`?play=1` 可浏览器实时预览，`window.__seek(t)` 画任意时刻帧 |
 | `render.py` | 无头 Chrome（CDP）逐帧 `__seek(t)` 截图 → `frames/f00000.jpg…` → ffmpeg 合成 mp4 |
@@ -61,3 +64,11 @@ python render.py 5.0 16.0   :: 只出预览帧到 preview\
   - `s02_daily.png`, `s03_hollow.png`, `s04_places.png`, `s06_todo_empty.png`, `zh_check_home.png`
     — real emulator captures kept as evidence of the bilingual build (English UI + zh switch).
 - The app itself is bilingual now: see `../docs/bilingual.md`.
+
+## 在 GitHub README 里播放
+
+- 提交进仓库的 mp4 用相对路径或 `<video src="…">` 在 github.com 上**不会**出现播放器（raw 返回 `application/octet-stream`）。
+  所以 README 里嵌的是 **GIF 动图预览**（`demo_preview_*.gif`，自动播放、随处能看），旁边保留两个 mp4 链接下载原片。
+- 想让带声音的完整视频在 README 里直接播：在 GitHub 网页的 README 编辑器里把 `projv_demo_en.mp4` 拖进去，
+  GitHub 会插入一行 `https://github.com/user-attachments/assets/<uuid>`（单独一行，不要包在 `<video>` 标签里），
+  保存后就是内嵌播放器——这条链接是上传后才有的，没法预先写进文件。

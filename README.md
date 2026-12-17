@@ -15,7 +15,9 @@ Settings → Language). See [`docs/bilingual.md`](docs/bilingual.md).
 
 ## Demo
 
-**proJV for Android in 32 seconds** — [English](demo/projv_demo_en.mp4) · [中文](demo/projv_demo.mp4)
+**proJV for Android in 32 seconds** — [English video](demo/projv_demo_en.mp4) · [中文视频](demo/projv_demo.mp4)
+
+![proJV for Android — demo preview (animated GIF)](demo/demo_preview_en.gif)
 
 No voice-over; every screen is the real app (the English cut shows the same screens with their text
 in English). How the videos are made: [`demo/README.md`](demo/README.md). Raw device screenshots are

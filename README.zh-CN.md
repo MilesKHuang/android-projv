@@ -8,7 +8,9 @@
 
 ## 演示
 
-**32 秒看懂 proJV for Android** —— [中文](demo/projv_demo.mp4) · [English](demo/projv_demo_en.mp4)
+**32 秒看懂 proJV for Android** —— [中文视频](demo/projv_demo.mp4) · [English video](demo/projv_demo_en.mp4)
+
+![proJV for Android 演示预览（动图）](demo/demo_preview_zh.gif)
 
 无旁白；画面都是真实应用（英文版是同一批界面换成了英文文案）。制作方式见 [`demo/README.md`](demo/README.md)。
 原始截图只是本地产出素材，已 git-ignore。
