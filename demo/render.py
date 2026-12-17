@@ -13,8 +13,8 @@ import urllib.request
 import websockets
 
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT = r"D:\ws\projv-android\demo"
-PAGE = "file:///D:/ws/projv-android/demo/web/index.html"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PAGE = "file:///" + os.path.join(ROOT, "web", "index.html").replace("\\", "/")
 PORT = 9333
 FPS = 30
 DUR = 32.0

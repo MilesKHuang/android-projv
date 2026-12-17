@@ -43,7 +43,7 @@
 2. **动画页面**：`demo/web/`（`index.html` + `style.css` + `app.js`）：一个 1920×1080 舞台，`window.__seek(t)` 给任意时间点画该帧（确定性，不依赖真实时钟）；`?play=1` 实时预览。
 3. **渲染**：Chrome headless + CDP 逐帧 `Runtime.evaluate(seek(t))` + `Page.captureScreenshot`（t = i/30）→ `frames/%05d.png`；
    ffmpeg（`pip install imageio-ffmpeg` 拿二进制）`-framerate 30 -i frames/%05d.png -i music.wav → demo_video.mp4`（H.264 + AAC）。
-4. **成片**：`D:\ws\projv-android\demo\projv_demo.mp4`；中间文件整理到 `demo/`（页面、帧、音频、脚本）。
+4. **成片**：`demo/projv_demo.mp4`；中间文件整理到 `demo/`（页面、帧、音频、脚本）。
 
 ## 五、验收
 

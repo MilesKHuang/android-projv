@@ -13,12 +13,15 @@ Jetpack Compose (Material 3) UI in the proJV palette.
 Bilingual: **English / 简体中文**, following the system language (switch any time in
 Settings → Language). See [`docs/bilingual.md`](docs/bilingual.md).
 
-| Home | Daily Briefing | Idea Hollow | Places to Go |
-|---|---|---|---|
-| ![home](demo/shots_en/s01_home.png) | ![daily](demo/shots_en/s02_daily_done.png) | ![ideas](demo/shots_en/s03_ideas.png) | ![places](demo/shots_en/s04_places.png) |
+## Demo
 
-Demo videos: [`demo/projv_demo_en.mp4`](demo/projv_demo_en.mp4) (English) and
-[`demo/projv_demo.mp4`](demo/projv_demo.mp4) (中文). How they are produced: [`demo/README.md`](demo/README.md).
+**proJV for Android in 32 seconds** — [English](demo/projv_demo_en.mp4) · [中文](demo/projv_demo.mp4)
+
+No voice-over; every screen is the real app (the English cut shows the same screens with their text
+in English). How the videos are made: [`demo/README.md`](demo/README.md). Raw device screenshots are
+local inputs only and are git-ignored.
+
+**Powered by [proJV](https://github.com/MilesKHuang/proJV)** — the C++ engine this app embeds through JNI.
 
 ## What it does
 
@@ -58,8 +61,8 @@ Demo videos: [`demo/projv_demo_en.mp4`](demo/projv_demo_en.mp4) (English) and
 | `native/CMakeLists.txt` | mbedTLS 3.6.2 → libcurl 8.21 (`CURL_USE_MBEDTLS`) → `add_subdirectory(proJV)` → `projv_jni`; 16 KB page alignment |
 | `third_party/mbedtls-3.6.2/` | TLS backend sources (the NDK ships no OpenSSL) |
 | `scripts/` | `build_native.ps1` (both ABIs → `app/src/main/jniLibs/`), `test_all.ps1` (unit + connected + assemble) |
-| `docs/` | [`bilingual.md`](docs/bilingual.md), [`evidence.md`](docs/evidence.md) (design 07/08 checklist ↔ evidence), screenshots |
-| `demo/` | The 32 s promo animation sources (`web/`, `web_en/`), the screenshot sets (`shots/`, `shots_en/`), music synth, render scripts, both MP4s |
+| `docs/` | [`bilingual.md`](docs/bilingual.md), [`evidence.md`](docs/evidence.md) (design 07/08 checklist ↔ evidence) |
+| `demo/` | The 32 s promo animation sources (`web/`, `web_en/`), music synth, render scripts, both MP4s. Screenshots (`shots/`, `shots_en/`) are raw local inputs and are git-ignored |
 
 ## Build
 

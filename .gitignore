@@ -39,3 +39,8 @@ dist/
 
 # Vendored archive (the extracted tree next to it is what CMake uses)
 third_party/*.tar.bz2
+
+# Raw image data: device/emulator screenshots are local inputs for the demo renders
+demo/shots/
+demo/shots_en/
+docs/screenshots/

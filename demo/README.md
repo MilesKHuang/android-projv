@@ -40,7 +40,7 @@ python render.py 5.0 16.0   :: 只出预览帧到 preview\
 
 ## 截图是怎么拍的（真机 24446acd，Android 17）
 
-- 应用是 `D:\ws\projv-android` 的 debug 包；画图前 `install -r app-debug.apk`。
+- 应用是 `D:\ws\android-projv` 的 debug 包；画图前 `install -r app-debug.apk`。
 - 往某一档发消息用 `DemoReceiver`（仅用于录制）：
   `adb shell am broadcast -n com.projv.demo/.DemoReceiver -a com.projv.demo.DEMO_SEND --es profile ideas --es text "…"`
   必须带 `-n`（显式）：不带的话 App 不在前台时 Android 8+ 会把隐式广播丢掉。

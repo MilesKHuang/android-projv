@@ -1,6 +1,7 @@
 # Synthesizes the 32 s soundtrack for the proJV demo video (120 BPM, minor-key
 # electronic, no samples). Output: music.wav (44.1 kHz stereo 16-bit).
 import math
+import os
 import random
 import struct
 import wave
@@ -138,7 +139,7 @@ for i in range(N):
     r = int(max(-1.0, min(1.0, R[i] * g)) * 32767)
     frames += struct.pack("<hh", l, r)
 
-out = r"D:\ws\projv-android\demo\music.wav"
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music.wav")
 w = wave.open(out, "wb")
 w.setnchannels(2)
 w.setsampwidth(2)

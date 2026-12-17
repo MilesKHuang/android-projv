@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "projv-android"
+rootProject.name = "android-projv"
 include(":app")
