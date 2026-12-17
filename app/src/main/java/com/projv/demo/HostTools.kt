@@ -65,6 +65,19 @@ object HostTools {
                         .put(param("status", "string", "todo|doing|done", false))
                         .put(param("title", "string", t("新标题", "New title"), false))
                         .put(param("due_date", "string", t("新截止日期 yyyy-MM-dd", "New due date yyyy-MM-dd"), false)))
+                "update_goal" -> o.put("name", "update_goal")
+                    .put("description", t("更新一个目标：status 取 open（进行中）或 done（完成，收进「已完成」，用户以后还能翻看）。", "Update a goal: status is open (in progress) or done (moves it to Completed, where the user can still look at it later)."))
+                    .put("params", JSONArray()
+                        .put(param("id", "integer", "goal id", true))
+                        .put(param("status", "string", "open|done", true)))
+                "delete_task" -> o.put("name", "delete_task")
+                    .put("description", t("删掉一个步骤（按 id）：它的到点提醒一并取消，删了找不回来；不确定 id 就先 list_todo。", "Delete a step by id: its reminder is cancelled too and it cannot be restored; call list_todo first if unsure of the id."))
+                    .put("params", JSONArray()
+                        .put(param("id", "integer", "task id", true)))
+                "delete_goal" -> o.put("name", "delete_goal")
+                    .put("description", t("删掉一个目标连同它的全部步骤（按 id），提醒一并取消，删了找不回来；只是做完了想留着，就用 update_goal status=done。", "Delete a goal with all its steps (by id); reminders are cancelled too and it cannot be restored. If it is just finished and should be kept, use update_goal status=done instead."))
+                    .put("params", JSONArray()
+                        .put(param("id", "integer", "goal id", true)))
                 "list_todo" -> o.put("name", "list_todo")
                     .put("description", t("列出用户的全部目标与步骤（两级表）。", "List all of the user's goals and steps (two-level table)."))
                     .put("params", JSONArray())
@@ -97,6 +110,9 @@ object HostTools {
                 "add_goal" -> addGoal(a)
                 "add_task" -> addTask(a)
                 "update_task" -> updateTask(a)
+                "update_goal" -> updateGoal(a)
+                "delete_task" -> deleteTask(a)
+                "delete_goal" -> deleteGoal(a)
                 "list_todo" -> listTodo()
                 "like_place" -> likePlace(a)
                 "show_places" -> showPlaces(a)
@@ -198,10 +214,40 @@ object HostTools {
             } else {
                 todo.setTaskStatus(id, status, null, t.nextFireAt)
             }
+            // 目标状态跟着步骤走：全部完成 → 进「已完成」；又有了没做完的 → 回到进行中
+            if (t.goalId != 0L) todo.syncGoalStatus(t.goalId)
         }
         TodoBus.bump()
         val now = todo.task(id)
         return JSONObject().put("id", id).put("status", now?.status ?: t.status).toString()
+    }
+
+    private fun updateGoal(a: JSONObject): String {
+        val id = a.optLong("id", 0L)
+        todo.goal(id) ?: return "Error: goal " + id + " does not exist"
+        val status = a.optString("status", "").lowercase()
+        if (status != "open" && status != "done") return "Error: status must be open or done"
+        todo.setGoalStatus(id, status)
+        TodoBus.bump()
+        return JSONObject().put("id", id).put("status", status).toString()
+    }
+
+    private fun deleteTask(a: JSONObject): String {
+        val id = a.optLong("id", 0L)
+        val task = todo.task(id) ?: return "Error: task " + id + " does not exist"
+        alarms.cancel(id)
+        todo.deleteTask(id)
+        if (task.goalId != 0L) todo.syncGoalStatus(task.goalId)
+        TodoBus.bump()
+        return JSONObject().put("ok", true).put("deleted", id).toString()
+    }
+
+    private fun deleteGoal(a: JSONObject): String {
+        val id = a.optLong("id", 0L)
+        val doomed = todo.deleteGoal(id) ?: return "Error: goal " + id + " does not exist"
+        for (tid in doomed) alarms.cancel(tid)
+        TodoBus.bump()
+        return JSONObject().put("ok", true).put("deleted", id).put("tasks_deleted", doomed.size).toString()
     }
 
     private fun listTodo(): String {

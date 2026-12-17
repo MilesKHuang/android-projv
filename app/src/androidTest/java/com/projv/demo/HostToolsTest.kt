@@ -65,6 +65,49 @@ class HostToolsTest {
     }
 
     @Test
+    fun finishedGoalMovesToDoneAndUncheckingReopensIt() {
+        val db = TodoDb(app)
+        val gid = JSONObject(HostTools.dispatch("add_goal", JSONObject().put("title", "Ship it").toString())).getLong("id")
+        val tid = JSONObject(HostTools.dispatch("add_task",
+            JSONObject().put("goal_id", gid).put("title", "step 1").toString())).getLong("id")
+
+        HostTools.dispatch("update_task", JSONObject().put("id", tid).put("status", "done").toString())
+        assertEquals("done", db.goal(gid)!!.status) // all steps done -> archived
+
+        HostTools.dispatch("update_task", JSONObject().put("id", tid).put("status", "todo").toString())
+        assertEquals("open", db.goal(gid)!!.status) // a step is open again -> back to active
+
+        // explicit goal status via the model tool
+        HostTools.dispatch("update_goal", JSONObject().put("id", gid).put("status", "done").toString())
+        assertEquals("done", db.goal(gid)!!.status)
+        HostTools.dispatch("update_goal", JSONObject().put("id", gid).put("status", "open").toString())
+        assertEquals("open", db.goal(gid)!!.status)
+    }
+
+    @Test
+    fun deleteTaskAndDeleteGoalRemoveTheRows() {
+        val db = TodoDb(app)
+        val gid = JSONObject(HostTools.dispatch("add_goal", JSONObject().put("title", "Tidy up").toString())).getLong("id")
+        val t1 = JSONObject(HostTools.dispatch("add_task", JSONObject().put("goal_id", gid).put("title", "a").toString())).getLong("id")
+        val t2 = JSONObject(HostTools.dispatch("add_task", JSONObject().put("goal_id", gid).put("title", "b").toString())).getLong("id")
+
+        val r1 = JSONObject(HostTools.dispatch("delete_task", JSONObject().put("id", t1).toString()))
+        assertTrue(r1.getBoolean("ok"))
+        assertNull(db.task(t1))
+        assertNotNull(db.task(t2))
+        assertNotNull(db.goal(gid))
+
+        val r2 = JSONObject(HostTools.dispatch("delete_goal", JSONObject().put("id", gid).toString()))
+        assertTrue(r2.getBoolean("ok"))
+        assertEquals(1, r2.getInt("tasks_deleted"))
+        assertNull(db.goal(gid))
+        assertNull(db.task(t2))
+
+        assertTrue(HostTools.dispatch("delete_goal", JSONObject().put("id", 999999).toString()).startsWith("Error:"))
+        assertTrue(HostTools.dispatch("delete_task", JSONObject().put("id", 999999).toString()).startsWith("Error:"))
+    }
+
+    @Test
     fun keystoreEncryptsAndDecrypts() {
         val blob = Crypto.encrypt("sk-test-123456")
         assertTrue(blob.contains("."))

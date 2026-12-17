@@ -25,7 +25,9 @@
 - **通用助手** —— 能建目标和步骤（`add_goal`/`add_task`）、更新（`update_task`）、设到点提醒
   （`set_alarm`）、发通知（`notify`）；带会话列表与记忆页。
 - **待办** —— 目标 → 步骤两级、`AlarmManager` 每日/每周提醒（`RECEIVE_BOOT_COMPLETED` 重新挂上）、
-  勾选完成、右下角可手动加目标。
+  勾选完成、右下角可手动加目标。目标做完（步骤全部勾完，或点「完成」/`update_goal` 标成 done）会收进
+  底部折叠的「已完成」分区，点开还能翻看、可以重新打开；助手能删步骤或整个目标
+  （`delete_task` / `delete_goal`，提醒一并取消）。
 - **隐私** —— API Key 用 Android Keystore 的 AES-GCM 主密钥加密后存 DataStore
   （`allowBackup=false` + 备份规则排除）；其余数据都在应用私有目录。引擎以
   `BuiltinTools::NoShell` 运行：无 shell、无 pytool、Android 上无进程 runner。

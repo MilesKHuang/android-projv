@@ -620,6 +620,30 @@ class ProjvEngine private constructor(private val app: Application) {
         } else {
             todoDb.setTaskStatus(id, "todo", null, t.nextFireAt)
         }
+        // 目标状态跟着步骤走：全部做完 → 收进「已完成」；又勾回来 → 回到进行中
+        if (t.goalId != 0L) todoDb.syncGoalStatus(t.goalId)
+        TodoBus.bump()
+    }
+
+    /** 把一个目标标为完成（进「已完成」桶）/ 重新打开：界面的「完成」「重新打开」按钮，模型用 update_goal。 */
+    fun setGoalDone(id: Long, done: Boolean) {
+        todoDb.setGoalStatus(id, if (done) "done" else "open")
+        TodoBus.bump()
+    }
+
+    /** 删掉一个步骤（delete_task）：提醒一并取消，目标状态跟着重算。 */
+    fun deleteTask(id: Long) {
+        val t = todoDb.task(id) ?: return
+        AlarmScheduler(app).cancel(id)
+        todoDb.deleteTask(id)
+        if (t.goalId != 0L) todoDb.syncGoalStatus(t.goalId)
+        TodoBus.bump()
+    }
+
+    /** 删掉一个目标连同它的全部步骤（delete_goal）：提醒一并取消。 */
+    fun deleteGoal(id: Long) {
+        val doomed = todoDb.deleteGoal(id) ?: return
+        for (tid in doomed) AlarmScheduler(app).cancel(tid)
         TodoBus.bump()
     }
 

@@ -89,6 +89,53 @@ class TodoDb(context: Context) : SQLiteOpenHelper(context, "projv_todo.db", null
         return writableDatabase.update("task", cv, "id = ?", arrayOf(id.toString())) > 0
     }
 
+    fun goal(id: Long): Goal? {
+        readableDatabase.rawQuery(
+            "SELECT id,title,start_date,due_date,status FROM goal WHERE id=?",
+            arrayOf(id.toString())
+        ).use { c ->
+            return if (c.moveToFirst()) Goal(c.getLong(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4)) else null
+        }
+    }
+
+    fun setGoalStatus(id: Long, status: String): Boolean =
+        writableDatabase.update("goal", ContentValues().apply { put("status", status) }, "id = ?", arrayOf(id.toString())) > 0
+
+    /** 删掉一个步骤；true = 真删了一行。 */
+    fun deleteTask(id: Long): Boolean =
+        writableDatabase.delete("task", "id = ?", arrayOf(id.toString())) > 0
+
+    /** 删掉一个目标连同它的全部步骤。返回被删的步骤 id（调用方据此取消提醒）；目标不存在返回 null。 */
+    fun deleteGoal(id: Long): List<Long>? {
+        if (goal(id) == null) return null
+        val ids = tasksOf(id).map { it.id }
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            db.delete("task", "goal_id = ?", arrayOf(id.toString()))
+            db.delete("goal", "id = ?", arrayOf(id.toString()))
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+        return ids
+    }
+
+    /**
+     * 目标的状态跟着步骤走：有步骤且全部 done → "done"（界面收进「已完成」分区）；
+     * 只要还有没做完的步骤 → "open"。没有步骤的目标不动（留给 update_goal 手动标）。
+     * 返回目标的新 status；goalId 为 0 或目标不存在返回 null。
+     */
+    fun syncGoalStatus(goalId: Long): String? {
+        if (goalId == 0L) return null
+        val g = goal(goalId) ?: return null
+        val ts = tasksOf(goalId)
+        if (ts.isEmpty()) return g.status
+        val want = if (ts.all { it.status == "done" }) "done" else "open"
+        if (want != g.status) setGoalStatus(goalId, want)
+        return want
+    }
+
     fun goals(): List<Goal> {
         val out = ArrayList<Goal>()
         readableDatabase.rawQuery("SELECT id,title,start_date,due_date,status FROM goal ORDER BY id", null)

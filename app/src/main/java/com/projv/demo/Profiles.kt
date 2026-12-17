@@ -160,6 +160,9 @@ object Profiles {
         ProfileId.Daily -> listOf("notify")
         ProfileId.Ideas -> emptyList()
         ProfileId.Places -> listOf("show_places", "like_place")
-        ProfileId.General -> listOf("notify", "set_alarm", "add_goal", "add_task", "update_task", "list_todo")
+        ProfileId.General -> listOf(
+            "notify", "set_alarm", "add_goal", "add_task", "update_task", "update_goal",
+            "delete_task", "delete_goal", "list_todo"
+        )
     }
 }

@@ -37,6 +37,9 @@ Demo videos: [`demo/projv_demo_en.mp4`](demo/projv_demo_en.mp4) (English) and
   (`notify`). Sessions list and memory page included.
 - **To-dos** — goal → steps (two levels), daily/weekly reminders via `AlarmManager`
   (`RECEIVE_BOOT_COMPLETED` re-arms them), checkbox to complete, add a goal manually with the FAB.
+  A finished goal (every step checked, or marked done with `update_goal` / the Done button) moves
+  into a collapsed **Completed** bucket that can be expanded and reopened; the assistant can
+  delete a step or a goal (`delete_task` / `delete_goal`, reminders cancelled with it).
 - **Privacy** — the API key is encrypted with AES-GCM under an Android Keystore master key and
   kept in DataStore (`allowBackup=false`, backup/data-extraction rules exclude it); everything
   else lives in the app's private directory. The engine runs with `BuiltinTools::NoShell`: no

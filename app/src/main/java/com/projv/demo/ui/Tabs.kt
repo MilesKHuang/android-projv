@@ -592,10 +592,28 @@ private fun TaskRow(task: Task, onToggle: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun GoalCard(g: Goal, tasks: List<Task>, onToggle: (Task, Boolean) -> Unit) {
+private fun GoalCard(
+    g: Goal, tasks: List<Task>, archived: Boolean = false,
+    onToggle: (Task, Boolean) -> Unit, onArchive: (Boolean) -> Unit,
+) {
     Surface(color = ProjvPalette.frameBg, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp)) {
-            Text(g.title, color = ProjvPalette.mdH1, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    g.title, color = if (archived) ProjvPalette.textDisabled else ProjvPalette.mdH1,
+                    fontSize = 16.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f),
+                )
+                Surface(
+                    color = ProjvPalette.childBg, shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier.clickable { onArchive(!archived) },
+                ) {
+                    Text(
+                        if (archived) t("重新打开", "Reopen") else t("完成", "Done"),
+                        color = if (archived) ProjvPalette.accent else ProjvPalette.textDisabled, fontSize = 11.sp,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    )
+                }
+            }
             if (g.dueDate.isNotBlank()) Text(t("截止 ", "Due ") + g.dueDate, color = ProjvPalette.textDisabled, fontSize = 12.sp)
             for (task in tasks) TaskRow(task) { done -> onToggle(task, done) }
         }
@@ -610,7 +628,11 @@ fun TodoTab(engine: ProjvEngine, onBreakdown: () -> Unit = {}) {
     var adding by remember { mutableStateOf(false) }
     var title by remember { mutableStateOf("") }
     var due by remember { mutableStateOf("") }
+    var showDone by remember { mutableStateOf(false) }
     LaunchedEffect(tick) { goals = engine.goals(); tasks = engine.tasks() }
+    // 进行中的目标在主列表；做完的（全部步骤完成，或被「完成」/update_goal 标过）收进「已完成」折叠区
+    val activeGoals = goals.filter { it.status != "done" }
+    val doneGoals = goals.filter { it.status == "done" }
 
     Box(Modifier.fillMaxSize()) {
         if (goals.isEmpty() && tasks.isEmpty()) {
@@ -637,8 +659,10 @@ fun TodoTab(engine: ProjvEngine, onBreakdown: () -> Unit = {}) {
                     }
                 }
             }
-            items(goals, key = { it.id }) { g ->
-                GoalCard(g, tasks.filter { it.goalId == g.id }) { t, done -> engine.setTaskDone(t.id, done) }
+            items(activeGoals, key = { it.id }) { g ->
+                GoalCard(g, tasks.filter { it.goalId == g.id },
+                    onToggle = { task, done -> engine.setTaskDone(task.id, done) },
+                    onArchive = { done -> engine.setGoalDone(g.id, done) })
             }
             val standalone = tasks.filter { it.goalId == 0L }
             if (standalone.isNotEmpty()) {
@@ -648,6 +672,27 @@ fun TodoTab(engine: ProjvEngine, onBreakdown: () -> Unit = {}) {
                         Column(Modifier.padding(horizontal = 8.dp)) {
                             TaskRow(t) { done -> engine.setTaskDone(t.id, done) }
                         }
+                    }
+                }
+            }
+            // 已完成的目标：收进一个折叠的桶，点开还能翻看；「重新打开」或把步骤勾回来就回到上面
+            if (doneGoals.isNotEmpty()) {
+                item {
+                    Row(
+                        Modifier.fillMaxWidth().clickable { showDone = !showDone },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            t("已完成", "Completed") + " · " + doneGoals.size + (if (showDone) " ▾" else " ▸"),
+                            color = ProjvPalette.textDisabled, fontSize = 13.sp,
+                        )
+                    }
+                }
+                if (showDone) {
+                    items(doneGoals, key = { it.id }) { g ->
+                        GoalCard(g, tasks.filter { it.goalId == g.id }, archived = true,
+                            onToggle = { task, done -> engine.setTaskDone(task.id, done) },
+                            onArchive = { done -> engine.setGoalDone(g.id, done) })
                     }
                 }
             }
