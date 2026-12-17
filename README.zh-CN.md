@@ -8,12 +8,10 @@
 
 ## 演示
 
-**32 秒看懂 proJV for Android** —— [中文视频](demo/projv_demo.mp4) · [English video](demo/projv_demo_en.mp4)
-
 ![proJV for Android 演示预览（动图）](demo/demo_preview_zh.gif)
 
-无旁白；画面都是真实应用（英文版是同一批界面换成了英文文案）。制作方式见 [`demo/README.md`](demo/README.md)。
-原始截图只是本地产出素材，已 git-ignore。
+画面都是真实应用（英文版是同一批界面换成了英文文案）。[`demo/`](demo/) 里也有英文版动图（`demo_preview_en.gif`）。
+原始截图只是本地素材，已 git-ignore。
 
 **Powered by [proJV](https://github.com/MilesKHuang/proJV)** —— 通过 JNI 嵌入的 C++ 引擎。
 
@@ -49,7 +47,7 @@
 | `third_party/mbedtls-3.6.2/` | TLS 后端源码（NDK 不带 OpenSSL） |
 | `scripts/` | `build_native.ps1`（两个 ABI → `app/src/main/jniLibs/`）、`test_all.ps1`（单测 + connected + assemble） |
 | `docs/` | [`bilingual.md`](docs/bilingual.md)、[`evidence.md`](docs/evidence.md)（设计 07/08 验收对照） |
-| `demo/` | 32 秒演示动画的源码（`web/`、`web_en/`）、配乐合成与渲染脚本、两份 MP4；截图（`shots/`、`shots_en/`）是本地原始素材，已 git-ignore |
+| `demo/` | README 顶部的动图预览（`demo_preview_en.gif`、`demo_preview_zh.gif`）；原始截图是本地素材，已 git-ignore |
 
 ## 构建
 

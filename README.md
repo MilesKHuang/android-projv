@@ -15,12 +15,10 @@ Settings → Language). See [`docs/bilingual.md`](docs/bilingual.md).
 
 ## Demo
 
-**proJV for Android in 32 seconds** — [English video](demo/projv_demo_en.mp4) · [中文视频](demo/projv_demo.mp4)
-
 ![proJV for Android — demo preview (animated GIF)](demo/demo_preview_en.gif)
 
-No voice-over; every screen is the real app (the English cut shows the same screens with their text
-in English). How the videos are made: [`demo/README.md`](demo/README.md). Raw device screenshots are
+Every screen is the real app; the English cut shows the same screens with their text in English.
+[`demo/`](demo/) also holds the Chinese cut (`demo_preview_zh.gif`). Raw device screenshots are
 local inputs only and are git-ignored.
 
 **Powered by [proJV](https://github.com/MilesKHuang/proJV)** — the C++ engine this app embeds through JNI.
@@ -64,7 +62,7 @@ local inputs only and are git-ignored.
 | `third_party/mbedtls-3.6.2/` | TLS backend sources (the NDK ships no OpenSSL) |
 | `scripts/` | `build_native.ps1` (both ABIs → `app/src/main/jniLibs/`), `test_all.ps1` (unit + connected + assemble) |
 | `docs/` | [`bilingual.md`](docs/bilingual.md), [`evidence.md`](docs/evidence.md) (design 07/08 checklist ↔ evidence) |
-| `demo/` | The 32 s promo animation sources (`web/`, `web_en/`), music synth, render scripts, both MP4s. Screenshots (`shots/`, `shots_en/`) are raw local inputs and are git-ignored |
+| `demo/` | Animated GIF previews of the app (`demo_preview_en.gif`, `demo_preview_zh.gif`); raw screenshots are local inputs and are git-ignored |
 
 ## Build
 

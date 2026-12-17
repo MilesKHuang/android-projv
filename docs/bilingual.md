@@ -28,7 +28,7 @@
 
 ## 验证（模拟器 projv_pixel，locale en-US）
 
-- 首页/设置/树洞/地点/待办英文文案全部生效（`demo/shots_en/s01_home.png`、`s07_settings.png` 等 1080×2400 模拟器真截图）。
-- 设置页点「中文」→ recreate → 与原来逐字一致的中文界面；点「English」→ 回英文（`demo/shots_en/zh_check_home.png`）。
+- 首页/设置/树洞/地点/待办英文文案全部生效（模拟器 1080×2400 真截图逐屏核对）。
+- 设置页点「中文」→ recreate → 与原来逐字一致的中文界面；点「English」→ 回英文。
 - 发一条消息后取会话库：P0 是 `ideas.en.md` 英文提示词（`You are a thinking partner…`，1993 字符）。
 - `assembleDebug` + `testDebugUnitTest` 通过。
