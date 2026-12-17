@@ -1,0 +1,41 @@
+# Gradle / build output
+.gradle/
+build/
+**/build/
+local.properties
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+
+# Signing material — never commit a keystore or its passwords
+keystore.properties
+keystore/
+*.jks
+*.keystore
+*.p12
+
+# Native output: built from native/ by scripts/build_native.ps1
+app/src/main/jniLibs/
+
+# Demo render artefacts (re-generate with demo/render.py)
+demo/frames/
+demo/frames_en/
+demo/preview/
+demo/preview_en/
+demo/.chrome-profile/
+demo/*.log
+demo/STATE.md
+demo/.chrome-profile
+
+# Local device backup taken before clearing app data during development
+backup/
+
+# Local build output (release APKs live in GitHub Releases, not in the repo)
+dist/
+
+# Vendored archive (the extracted tree next to it is what CMake uses)
+third_party/*.tar.bz2

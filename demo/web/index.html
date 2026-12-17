@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>proJV demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 0 开场 0-3s -->
+  <section class="scene" id="s1">
+    <div class="mark" id="s1mark">proJV</div>
+    <div class="slogan" id="s1sub">你手机里的 AI 助手</div>
+  </section>
+
+  <!-- 1 每日简报 3-8s -->
+  <section class="scene" id="s2">
+    <div class="left">
+      <div class="label" id="s2lab">&#9312; 每日简报</div>
+      <div class="h1" id="s2h1a">每天早上 9:00</div>
+      <div class="h1b" id="s2h1b">一份只讲你关心议题的简报</div>
+      <div class="sub" id="s2sub">只挑你设置的议题，一两分钟读完。今天的已经写好了。</div>
+      <div class="chip" id="s2chip">每天 09:00 &middot; 自动生成</div>
+    </div>
+    <div class="phone phone-r" id="s2phone"><img src="../shots/s02_daily_done.png" alt=""></div>
+  </section>
+
+  <!-- 2 想法树洞 8-13s -->
+  <section class="scene" id="s3">
+    <div class="left">
+      <div class="label" id="s3lab">&#9313; 想法树洞</div>
+      <div class="h1" id="s3h1a">把一个念头</div>
+      <div class="h1b" id="s3h1b">聊清楚、记下来</div>
+      <div class="sub" id="s3sub">多问少答，聊到清楚为止；结论和路径写进「记忆」，下次接着聊。</div>
+      <div class="ticks">
+        <div class="tick" id="s3t1"><span class="ok">&#10003;</span>Profile &middot; 你是谁</div>
+        <div class="tick" id="s3t2"><span class="ok">&#10003;</span>Doing &middot; 正在做什么</div>
+        <div class="tick" id="s3t3"><span class="ok">&#10003;</span>Achievement &middot; 想清楚了什么</div>
+      </div>
+    </div>
+    <div class="phone phone-c1" id="s3p1"><img src="../shots/s03_ideas.png" alt=""></div>
+    <div class="phone phone-c2" id="s3p2"><img src="../shots/s07_ideas_memory.png" alt=""></div>
+  </section>
+
+  <!-- 3 好玩的地方 13-18.5s -->
+  <section class="scene" id="s4">
+    <div class="left">
+      <div class="label" id="s4lab">&#9314; 好玩的地方</div>
+      <div class="h1" id="s4h1a">按你的口味找地方</div>
+      <div class="h1b" id="s4h1b">只在营业的，才推荐</div>
+      <div class="sub" id="s4sub">先看定位和记忆，搜完用卡片说话；喜欢 / 不喜欢，越点越准。</div>
+      <div class="badges">
+        <div class="badge green" id="s4b1">营业中 &middot; 现在能吃上</div>
+        <div class="badge" id="s4b2">&#128077; / &#128078; 写进记忆</div>
+        <div class="badge" id="s4b3">在地图里看</div>
+      </div>
+    </div>
+    <div class="phone phone-r" id="s4phone"><img src="../shots/s04_places.png" alt=""></div>
+  </section>
+
+  <!-- 4 通用助手 + 待办 18.5-23s -->
+  <section class="scene" id="s5">
+    <div class="left">
+      <div class="label" id="s5lab">&#9315; 通用助手</div>
+      <div class="h1" id="s5h1a">聊一句</div>
+      <div class="h1b" id="s5h1b">拆成目标、设好提醒</div>
+      <div class="sub" id="s5sub">「帮我拆解目标：连续 21 天 8 点前起床」——目标、步骤、按时提醒都写进待办。</div>
+      <div class="badges">
+        <div class="badge" id="s5b1">7:50 起床提醒 &middot; 每天</div>
+        <div class="badge" id="s5b2">22:30 上床关灯 &middot; 每天</div>
+        <div class="badge" id="s5b3">每周日复盘 &middot; 21:00</div>
+      </div>
+    </div>
+    <div class="phone phone-c1" id="s5p1"><img src="../shots/s05_general.png" alt=""></div>
+    <div class="phone phone-c2" id="s5p2"><img src="../shots/s06_todo.png" alt=""></div>
+  </section>
+
+  <!-- 5 过程 + 隐私 23-27.5s -->
+  <section class="scene" id="s6">
+    <div class="center">
+      <div class="label" id="s6lab">&#9316; 看得见的过程</div>
+      <div class="h1" id="s6h1">它每一步在干嘛，都看得见</div>
+      <div class="actions">
+        <div class="act" id="s6a1">搜网页</div>
+        <div class="act" id="s6a2">读记忆</div>
+        <div class="act" id="s6a3">整理卡片</div>
+        <div class="act" id="s6a4">更新待办</div>
+        <div class="act" id="s6a5">设提醒</div>
+      </div>
+      <div class="privacy" id="s6priv">
+        <div class="lock">&#128274;</div>
+        <div class="ptext">数据都在本机 &middot; API Key 用系统 Keystore 加密保存</div>
+      </div>
+    </div>
+    <div class="phone phone-small" id="s6phone"><img src="../shots/08_settings.png" alt=""></div>
+  </section>
+
+  <!-- 6 收尾 27.5-32s -->
+  <section class="scene" id="s7">
+    <div class="mark" id="s7mark">proJV</div>
+    <div class="slogan" id="s7sub">你的私人 AI 助手</div>
+    <div class="tail" id="s7small">每日简报 &middot; 想法树洞 &middot; 好玩的地方 &middot; 待办</div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window behind Compose: proJV's own background, no action bar, light icons
+         on the dark ground. Every colour the app paints comes from ProjvPalette.kt,
+         which is the same table as application/projv_files/theme/projv.json. -->
+    <style name="Theme.Projv" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/projv_bg</item>
+        <item name="android:colorBackground">@color/projv_bg</item>
+        <item name="android:statusBarColor">@color/projv_bg</item>
+        <item name="android:navigationBarColor">@color/projv_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/projv_text</item>
+    </style>
+</resources>

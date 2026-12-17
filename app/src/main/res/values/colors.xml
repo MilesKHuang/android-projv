@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The proJV palette (application/projv_files/theme/projv.json): windowBg, frameBg, text, accent. -->
+<resources>
+    <color name="projv_bg">#12131A</color>
+    <color name="projv_frame">#1B1D28</color>
+    <color name="projv_text">#C0CAF5</color>
+    <color name="projv_accent">#7AA2F7</color>
+    <color name="ic_launcher_background">#12131A</color>
+</resources>

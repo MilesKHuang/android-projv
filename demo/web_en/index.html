@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>proJV demo (EN)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- 0 open 0-3s -->
+  <section class="scene" id="s1">
+    <div class="mark" id="s1mark">proJV</div>
+    <div class="slogan" id="s1sub">The AI assistant in your pocket</div>
+  </section>
+
+  <!-- 1 daily 3-8s -->
+  <section class="scene" id="s2">
+    <div class="left">
+      <div class="label" id="s2lab">&#9312; Daily Briefing</div>
+      <div class="h1" id="s2h1a">Every morning at 9:00</div>
+      <div class="h1b" id="s2h1b">A briefing on the topics you follow</div>
+      <div class="sub" id="s2sub">Only the topics you set, a minute or two to read. Today's is already written.</div>
+      <div class="chip" id="s2chip">Daily 09:00 &middot; written for you</div>
+    </div>
+    <div class="phone phone-r" id="s2phone"><img src="../shots_en/s02_daily_done.png" alt=""></div>
+  </section>
+
+  <!-- 2 ideas 8-13s -->
+  <section class="scene" id="s3">
+    <div class="left">
+      <div class="label" id="s3lab">&#9313; Idea Hollow</div>
+      <div class="h1" id="s3h1a">Talk a thought through</div>
+      <div class="h1b" id="s3h1b">and keep it in memory</div>
+      <div class="sub" id="s3sub">It asks more than it tells; conclusions and the path go into Memory, ready for next time.</div>
+      <div class="ticks">
+        <div class="tick" id="s3t1"><span class="ok">&#10003;</span>Profile &middot; who you are</div>
+        <div class="tick" id="s3t2"><span class="ok">&#10003;</span>Doing &middot; what you're working on</div>
+        <div class="tick" id="s3t3"><span class="ok">&#10003;</span>Achievement &middot; what you figured out</div>
+      </div>
+    </div>
+    <div class="phone phone-c1" id="s3p1"><img src="../shots_en/s03_ideas.png" alt=""></div>
+    <div class="phone phone-c2" id="s3p2"><img src="../shots_en/s07_ideas_memory.png" alt=""></div>
+  </section>
+
+  <!-- 3 places 13-18.5s -->
+  <section class="scene" id="s4">
+    <div class="left">
+      <div class="label" id="s4lab">&#9314; Places to Go</div>
+      <div class="h1" id="s4h1a">Places that match your taste</div>
+      <div class="h1b" id="s4h1b">Only the ones open now</div>
+      <div class="sub" id="s4sub">Location and memory first, cards after the search; like or dislike makes it sharper.</div>
+      <div class="badges">
+        <div class="badge green" id="s4b1">Open now &middot; you can eat there tonight</div>
+        <div class="badge" id="s4b2">&#128077; / &#128078; written into memory</div>
+        <div class="badge" id="s4b3">View on map</div>
+      </div>
+    </div>
+    <div class="phone phone-r" id="s4phone"><img src="../shots_en/s04_places.png" alt=""></div>
+  </section>
+
+  <!-- 4 general + to-dos 18.5-23s -->
+  <section class="scene" id="s5">
+    <div class="left">
+      <div class="label" id="s5lab">&#9315; General Assistant</div>
+      <div class="h1" id="s5h1a">Say it once</div>
+      <div class="h1b" id="s5h1b">goal, steps, reminders</div>
+      <div class="sub" id="s5sub">"Break down a goal: wake up before 8:00 for 21 days" starts a goal, the steps and the timed reminders: they all land in To-dos.</div>
+      <div class="badges">
+        <div class="badge" id="s5b1">7:50 wake-up &middot; daily</div>
+        <div class="badge" id="s5b2">22:30 lights off &middot; daily</div>
+        <div class="badge" id="s5b3">Sunday review &middot; 21:00</div>
+      </div>
+    </div>
+    <div class="phone phone-c1" id="s5p1"><img src="../shots_en/s05_general.png" alt=""></div>
+    <div class="phone phone-c2" id="s5p2"><img src="../shots_en/s06_todo.png" alt=""></div>
+  </section>
+
+  <!-- 5 process + privacy 23-27.5s -->
+  <section class="scene" id="s6">
+    <div class="center">
+      <div class="label" id="s6lab">&#9316; See every step</div>
+      <div class="h1" id="s6h1">You can see what it's doing at every step</div>
+      <div class="actions">
+        <div class="act" id="s6a1">Web search</div>
+        <div class="act" id="s6a2">Memory</div>
+        <div class="act" id="s6a3">Cards</div>
+        <div class="act" id="s6a4">To-dos</div>
+        <div class="act" id="s6a5">Reminders</div>
+      </div>
+      <div class="privacy" id="s6priv">
+        <div class="lock">&#128274;</div>
+        <div class="ptext">Data stays on your phone &middot; API key encrypted in Keystore</div>
+      </div>
+    </div>
+    <div class="phone phone-small" id="s6phone"><img src="../shots_en/s07_settings.png" alt=""></div>
+  </section>
+
+  <!-- 6 close 27.5-32s -->
+  <section class="scene" id="s7">
+    <div class="mark" id="s7mark">proJV</div>
+    <div class="slogan" id="s7sub">Your private AI assistant</div>
+    <div class="tail" id="s7small">Daily Briefing &middot; Idea Hollow &middot; Places to Go &middot; To-dos</div>
+  </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
